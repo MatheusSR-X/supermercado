@@ -129,6 +129,11 @@ require 'includes/topo.php';
 <div id="leitor" hidden></div>
 <p id="aviso-scan" class="pequeno"></p>
 
+<!-- Botão de cadastro por VOZ (o JavaScript está em assets/voz.js).
+     A pessoa fala "produto marca ... valor ..." e o formulário é preenchido. -->
+<button type="button" id="botao-voz" class="botao roxo">🎤 Falar produto, marca e valor</button>
+<p id="aviso-voz" class="pequeno">Diga, por exemplo: "arroz branco 5 quilos marca Tio João valor 29 e 90".</p>
+
 <!-- PASSO 1: escolher um produto da lista. Some depois de escolher. -->
 <div id="area-busca" <?= $produtoEscolhido ? 'hidden' : '' ?>>
   <label>Escolha o produto na lista
@@ -184,5 +189,6 @@ require 'includes/topo.php';
 <!-- Ordem importa: produto-lista.js define funções que o scanner.js usa. -->
 <script src="assets/produto-lista.js"></script>
 <script src="assets/scanner.js"></script>
+<script src="assets/voz.js"></script>
 
 <?php require 'includes/rodape.php'; ?>

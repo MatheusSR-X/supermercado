@@ -1,0 +1,295 @@
+/* =====================================================================
+   assets/style.css
+   CSS = aparência do site (cores, tamanhos, espaços).
+   Foi pensado primeiro para tela de celular.
+   ===================================================================== */
+
+/* Regras gerais: fonte e cor de fundo da página inteira. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+/* Barra verde no topo. */
+.barra { background: #2e7d32; padding: 14px 16px; }
+.barra-link { color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+
+/* Área central: limita a largura para não ficar esticado no computador. */
+.conteudo { max-width: 600px; margin: 0 auto; padding: 12px; }
+
+h1 { font-size: 20px; margin: 8px 0 12px; }
+
+/* Abas "Visitados" e "Próximos". */
+.abas { display: flex; background: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+.abas a {
+  flex: 1; text-align: center; padding: 14px;
+  text-decoration: none; color: #222; font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.abas a.ativa { border-bottom-color: #2e7d32; }
+
+/* Cartão branco usado nas listas (mercados e produtos). */
+.cartao {
+  display: block; background: #fff; padding: 14px; border-radius: 8px;
+  margin-bottom: 8px; text-decoration: none; color: inherit;
+}
+.cartao strong { display: block; font-size: 16px; }
+.pequeno { color: #666; font-size: 14px; }
+
+/* Linha de produto: nome/marca à esquerda, valor à direita. */
+.linha { display: flex; justify-content: space-between; align-items: center; }
+.valor { font-size: 17px; font-weight: 700; color: #2e7d32; }
+
+.vazio { text-align: center; color: #666; margin: 32px 12px; }
+.erro { background: #ffebee; color: #b71c1c; padding: 12px; border-radius: 8px; }
+
+/* Campos de formulário. */
+input[type="text"], input[type="search"] {
+  width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;
+  font-size: 16px; background: #fff;
+}
+label { display: block; margin-top: 12px; font-weight: 600; }
+.busca { margin-bottom: 12px; }
+
+/* Botões. */
+.botao {
+  display: block; width: 100%; padding: 16px; margin-top: 16px;
+  background: #2e7d32; color: #fff; text-align: center; text-decoration: none;
+  border: 0; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.botao.azul { background: #1565c0; margin-top: 0; }
+
+/* Área da câmera. */
+#leitor { margin-top: 12px; border-radius: 8px; overflow: hidden; }
+
+/* =====================================================================
+   NOVIDADES (recomendado, lista de produtos e edição)
+   ===================================================================== */
+
+/* Garante que elementos com o atributo "hidden" realmente sumam. */
+[hidden] { display: none !important; }
+
+h2 { font-size: 17px; margin: 20px 0 8px; }
+
+/* Cartão do 1º colocado no "Recomendado" e o selo dourado. */
+.cartao.destaque { border-left: 5px solid #2e7d32; background: #f1f8e9; }
+.selo { display: inline-block; background: #f9a825; color: #222; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+.cartao.apagado { opacity: 0.6; }
+
+/* Linhas "mercado ... preço" na comparação produto a produto. */
+.preco-linha { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid #eee; margin-top: 6px; }
+.preco-linha.melhor { font-weight: 700; color: #2e7d32; }
+
+/* Sugestões da lista de produtos no cadastro. */
+.sugestao {
+  display: block; width: 100%; text-align: left; padding: 12px; margin-top: 4px;
+  background: #fff; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; cursor: pointer;
+}
+.sugestao:hover { background: #e8f5e9; }
+
+/* Botão pequeno ("Trocar") e botão cinza ("Cancelar"). */
+.botao-pequeno { padding: 8px 12px; border: 0; border-radius: 6px; background: #ddd; cursor: pointer; }
+.botao.cinza { background: #757575; margin-top: 8px; }
+
+/* Link "Editar" dentro do cartão do produto. */
+.link-editar { display: inline-block; margin-top: 6px; font-size: 14px; color: #1565c0; text-decoration: none; }
+
+/* =====================================================================
+   NOVIDADES (raio de busca, distância e botão excluir)
+   ===================================================================== */
+
+/* Caixa com o menu "Raio de busca" na aba Próximos. */
+.filtro-raio { display: flex; align-items: center; gap: 8px; background: #fff; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; }
+.filtro-raio label { font-weight: 600; }
+.filtro-raio select { flex: 1; padding: 8px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+
+/* Distância mostrada em azul em cada supermercado próximo. */
+.distancia { display: block; color: #1565c0; font-weight: 600; font-size: 14px; margin-top: 2px; }
+
+/* Botão vermelho usado para excluir. */
+.botao.vermelho { background: #c62828; }
+
+/* =====================================================================
+   NOVIDADES (itens com botão à direita e distância nos visitados)
+   ===================================================================== */
+
+/* Um item de lista: o cartão ocupa o espaço e o botão (lixeira/remover)
+   fica no lado direito. */
+.item { display: flex; align-items: stretch; gap: 8px; margin-bottom: 8px; }
+.item .cartao { flex: 1; margin-bottom: 0; }
+
+/* Botão quadrado da lixeira (excluir) e do ✖ (remover dos visitados). */
+.lixeira {
+  height: 100%; min-width: 52px; border: 0; border-radius: 8px;
+  background: #ffebee; font-size: 20px; cursor: pointer;
+}
+.lixeira:hover { background: #ffcdd2; }
+
+/* Espaço da distância fica invisível enquanto estiver vazio. */
+.distancia:empty { display: none; }
+
+/* Mercado visitado que está longe do usuário (mais de 15 km). */
+.distancia.longe { color: #e65100; }
+
+/* =====================================================================
+   NOVIDADE (botão de GPS nos visitados)
+   ===================================================================== */
+
+/* Botão-ícone em forma de link, do mesmo tamanho do botão da lixeira/✖
+   (largura mínima de 52px e altura igual à do cartão ao lado). */
+.botao-icone {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 52px; border-radius: 8px; text-decoration: none; cursor: pointer;
+}
+
+/* Versão azul clara (combina com o fundo rosa claro do botão de remover). */
+.botao-icone.azul { background: #e3f2fd; }
+.botao-icone.azul:hover { background: #bbdefb; }
+.botao-icone.azul svg { fill: #1565c0; }   /* cor da seta */
+
+/* Quantidade de itens cadastrados, mostrada em cada mercado visitado. */
+.contagem { display: block; color: #2e7d32; font-size: 14px; font-weight: 600; margin-top: 4px; }
+
+/* =====================================================================
+   NOVIDADES (carrinho e botão de voz)
+   ===================================================================== */
+
+/* Controle do carrinho à esquerda de cada item: botão 🛒 ou contador. */
+.carrinho-ctrl { display: flex; min-width: 52px; }
+.cart-add, .cart-stepper { flex: 1; width: 52px; border-radius: 8px; background: #e8f5e9; }
+.cart-add { border: 0; font-size: 20px; cursor: pointer; }
+.cart-add:hover { background: #c8e6c9; }
+
+/* Contador com + em cima, quantidade no meio e − embaixo. */
+.cart-stepper { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 2px 0; }
+.cart-stepper button { border: 0; background: transparent; width: 100%; font-size: 20px; line-height: 1.1; font-weight: 700; color: #1b5e20; cursor: pointer; }
+.cart-qtd { font-weight: 700; }
+
+/* Item que está no carrinho ganha uma borda verde. */
+.item.no-carrinho .cartao { outline: 2px solid #2e7d32; }
+
+/* Barra fixa do carrinho, na parte de baixo da tela. */
+#barra-carrinho {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; align-items: center; gap: 8px;
+  background: #1b5e20; color: #fff; padding: 10px 12px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.25);
+}
+#resumo-carrinho { flex: 1; font-weight: 700; }
+#barra-carrinho button { border: 0; border-radius: 6px; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+
+/* Painel com a lista do carrinho, logo acima da barra. */
+#painel-carrinho {
+  position: fixed; left: 0; right: 0; bottom: 56px; z-index: 19;
+  max-height: 55vh; overflow-y: auto;
+  background: #fff; border-top: 3px solid #1b5e20; padding: 12px;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+}
+#painel-carrinho h2 { margin-top: 0; }
+
+/* Espaço no fim da página para a barra não cobrir o último botão. */
+.espaco-barra { height: 90px; }
+
+/* Botão roxo do cadastro por voz. */
+.botao.roxo { background: #6a1b9a; margin-top: 8px; }
+
+/* =====================================================================
+   ADAPTAÇÃO PARA CELULARES
+   Pensado para as telas dos Samsung Galaxy linhas A e S (de ~360 a ~412 px
+   de largura) e de todos os iPhones (de ~320 px, no iPhone SE antigo, até
+   ~440 px nos modelos Pro Max). As regras abaixo vêm por último para
+   sobrepor as anteriores.
+   ===================================================================== */
+
+/* ----- Ajustes gerais, valem para todos os celulares ----- */
+html {
+  -webkit-text-size-adjust: 100%;   /* iPhone: não aumentar o texto sozinho ao girar a tela */
+  text-size-adjust: 100%;
+  color-scheme: light;              /* não deixar o navegador escurecer as cores */
+  -webkit-tap-highlight-color: rgba(46, 125, 50, 0.15);   /* cor do "toque" (verde suave) */
+}
+body { overflow-wrap: break-word; }   /* nomes muito longos quebram em vez de vazar da tela */
+
+/* Remove a espera do "toque duplo para dar zoom" nos controles. */
+a, button, input, select { touch-action: manipulation; }
+
+/* iPhone: tira o estilo padrão arredondado/sombreado dos campos e botões,
+   para ficarem iguais aos do Android. (Não aplicado ao <select>, para manter a setinha.) */
+input[type="text"], input[type="search"], button {
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+}
+/* Campos com letra de pelo menos 16px: abaixo disso o iPhone dá zoom automático ao tocar. */
+input, select { font-size: 16px; }
+
+/* ----- Área de segurança (notch, ilha dinâmica, barra inferior do iPhone) -----
+   env(safe-area-inset-...) devolve o espaço que o aparelho ocupa em cada borda.
+   O ", 0px" é o valor usado nos aparelhos que não têm esse recurso. */
+.barra {
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  padding-left: calc(16px + env(safe-area-inset-left, 0px));
+  padding-right: calc(16px + env(safe-area-inset-right, 0px));
+}
+.conteudo {
+  padding-left: calc(12px + env(safe-area-inset-left, 0px));
+  padding-right: calc(12px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ----- Tamanho mínimo de toque (44 a 48 px, o recomendado para dedos) ----- */
+.botao, .botao-pequeno { min-height: 44px; }
+.abas a { min-height: 48px; display: flex; align-items: center; justify-content: center; }
+input[type="text"], input[type="search"], .filtro-raio select, .sugestao { min-height: 48px; }
+
+/* ----- Textos e valores não "estouram" a largura ----- */
+.item .cartao { min-width: 0; }                 /* permite o nome quebrar de linha */
+.valor { white-space: nowrap; margin-left: 8px; }   /* o preço nunca quebra em duas linhas */
+
+/* Item no carrinho fica mais alto para os botões + e − terem tamanho confortável. */
+.item.no-carrinho { min-height: 96px; }
+.cart-stepper button { min-height: 30px; }
+
+/* ----- Barra e painel do carrinho: respeitam a barra inferior do iPhone ----- */
+#barra-carrinho {
+  max-width: 600px; margin: 0 auto;                 /* centraliza em telas largas/paisagem */
+  border-radius: 12px 12px 0 0;
+  padding: 10px calc(12px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+}
+#barra-carrinho button { min-height: 44px; }
+#painel-carrinho {
+  max-width: 600px; margin: 0 auto;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));   /* logo acima da barra */
+}
+.espaco-barra { height: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* ----- Celulares com tela estreita (≤ 360 px): Galaxy A de entrada,
+        Galaxy S compactos, iPhone SE e mini ----- */
+@media (max-width: 360px) {
+  .barra-link { font-size: 16px; }
+  .conteudo {
+    padding-left: calc(8px + env(safe-area-inset-left, 0px));
+    padding-right: calc(8px + env(safe-area-inset-right, 0px));
+  }
+  .cartao { padding: 12px; }
+  .item { gap: 6px; }
+
+  /* Botões laterais um pouco mais estreitos para sobrar espaço ao nome do produto. */
+  .carrinho-ctrl, .cart-add, .cart-stepper, .lixeira, .botao-icone { min-width: 44px; }
+  .cart-add, .cart-stepper { width: 44px; }
+
+  .abas a { font-size: 14px; padding: 12px 4px; }
+  .valor { font-size: 15px; }
+  .botao { padding: 14px; }
+  .filtro-raio { flex-wrap: wrap; }
+  #resumo-carrinho { font-size: 14px; }
+  #barra-carrinho button { padding: 8px 10px; font-size: 13px; }
+}
+
+/* ----- Celular deitado (paisagem): pouca altura disponível ----- */
+@media (orientation: landscape) and (max-height: 500px) {
+  #painel-carrinho { max-height: 40vh; }
+}
